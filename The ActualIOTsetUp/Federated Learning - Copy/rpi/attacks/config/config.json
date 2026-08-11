@@ -1,0 +1,49 @@
+{
+    "network_interface": "eth0",
+    "bpf_filter": "tcp port 9000",
+    "attack": "Flood",
+
+    "label_file_path": "../src/EdgeNode/state/attack_label.txt",
+
+    "server_ip": "192.168.1.100",
+    "server_port": 9000,
+
+    "remote_label_url": "http://192.168.1.100:8000/api/ingest/label",
+
+    "logging": {
+        "level": "INFO",
+        "file": "logs/framework.log"
+    },
+
+    "replay": {
+        "capture_count": 10,
+        "replay_count": 20,
+        "delay_before_replay": 10,
+        "replay_interval_ms": 200
+    },
+
+    "flood": {
+        "packets_per_second": 200,
+        "duration_sec": 60,
+        "use_valid_format": true
+    },
+
+    "injection": {
+        "num_packets": 50,
+        "interval_ms": 400,
+        "fake_node_id": 1,
+        "fake_vibration_multiplier": 5.0
+    },
+
+    "fuzzing": {
+        "num_packets": 100,
+        "interval_ms": 100,
+        "min_size": 10,
+        "max_size": 300
+    },
+
+    "slowdrain": {
+        "duration_sec": 60,
+        "interval_sec": 20.0
+    }
+}

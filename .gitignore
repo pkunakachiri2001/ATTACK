@@ -1,0 +1,18 @@
+# Python/Node ignores
+backend/venv/
+backend/__pycache__/
+frontend/node_modules/
+frontend/dist/
+
+# SQLite databases
+backend/*.db
+
+# Attack logs / captured PCAPs
+The ActualIOTsetUp/Federated Learning - Copy/rpi/attacks/captures/
+The ActualIOTsetUp/Federated Learning - Copy/rpi/attacks/logs/
+
+# ESP32 build artifacts
+The ActualIOTsetUp/Federated Learning - Copy/esp32/.pio/
+
+# RPi edge node collected data
+The ActualIOTsetUp/Federated Learning - Copy/rpi/src/EdgeNode/
