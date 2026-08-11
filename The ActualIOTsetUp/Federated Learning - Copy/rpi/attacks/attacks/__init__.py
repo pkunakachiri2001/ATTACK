@@ -13,6 +13,11 @@ from attacks.flood     import FloodAttack
 from attacks.injection import InjectionAttack
 from attacks.fuzzing   import FuzzingAttack
 from attacks.slowdrain import SlowDrainAttack
+from attacks.connectionreset import ConnectionResetAttack
+from attacks.packetloss import PacketLossAttack
+from attacks.delay import DelayAttack
+from attacks.devicespoof import DeviceSpoofAttack
+from attacks.duplicate import DuplicatePacketAttack
 
 __all__ = [
     "ReplayAttack",
@@ -20,4 +25,10 @@ __all__ = [
     "InjectionAttack",
     "FuzzingAttack",
     "SlowDrainAttack",
+    "ConnectionResetAttack",
+    "PacketLossAttack",
+    "DelayAttack",
+    "DeviceSpoofAttack",
+    "DuplicatePacketAttack",
 ]
+

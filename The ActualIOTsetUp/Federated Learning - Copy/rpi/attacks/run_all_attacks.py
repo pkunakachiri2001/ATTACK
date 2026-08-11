@@ -13,9 +13,14 @@
    Phase 2 — Replay Attack
    Phase 3 — Flood / DoS Attack
    Phase 4 — Injection / Data Poisoning Attack
-   Phase 5 — Fuzzing Attack
+   Phase 5 — Malformed Packet Attack (Fuzzing)
    Phase 6 — Slow Drain Attack
-   Phase 7 — Final summary (row counts, file sizes)
+   Phase 7 — Connection Reset Attack
+   Phase 8 — Packet Loss Attack
+   Phase 9 — Network Delay Attack
+   Phase 10 — Device Spoofing Attack
+   Phase 11 — Duplicate Packet Attack
+   Phase 12 — Final summary (row counts, file sizes)
 
  Each attack:
    • Writes the attack label to the IPC file BEFORE starting
@@ -237,11 +242,41 @@ def main():
     _run_attack_module("Slowdrain")
     _cooldown(BETWEEN_ATTACKS_SEC, "Final flush to Normal")
 
+    # ── Phase 7: Connection Reset Attack ───────────────────────────────────
+    _print_banner("Phase 7", "Connection Reset Attack",
+                  f"Rapid connection cycling for {cfg.get('connectionreset',{}).get('duration_sec',30)}s")
+    _run_attack_module("Connectionreset")
+    _cooldown(BETWEEN_ATTACKS_SEC, "Letting window buffer flush to Normal")
+
+    # ── Phase 8: Packet Loss Attack ────────────────────────────────────────
+    _print_banner("Phase 8", "Packet Loss Attack",
+                  f"Simulating dropped packets for {cfg.get('packetloss',{}).get('duration_sec',30)}s")
+    _run_attack_module("Packetloss")
+    _cooldown(BETWEEN_ATTACKS_SEC, "Letting window buffer flush to Normal")
+
+    # ── Phase 9: Network Delay Attack ──────────────────────────────────────
+    _print_banner("Phase 9", "Network Delay / Jitter Attack",
+                  f"Random packet delays for {cfg.get('delay',{}).get('duration_sec',30)}s")
+    _run_attack_module("Delay")
+    _cooldown(BETWEEN_ATTACKS_SEC, "Letting window buffer flush to Normal")
+
+    # ── Phase 10: Device Spoofing Attack ───────────────────────────────────
+    _print_banner("Phase 10", "Device Spoofing Attack",
+                  f"Identity impersonation for {cfg.get('devicespoof',{}).get('duration_sec',30)}s")
+    _run_attack_module("Devicespoof")
+    _cooldown(BETWEEN_ATTACKS_SEC, "Letting window buffer flush to Normal")
+
+    # ── Phase 11: Duplicate Packet Attack ──────────────────────────────────
+    _print_banner("Phase 11", "Duplicate Packet Attack",
+                  f"Active identical packet storm for {cfg.get('duplicate',{}).get('duration_sec',30)}s")
+    _run_attack_module("Duplicate")
+    _cooldown(BETWEEN_ATTACKS_SEC, "Final flush to Normal")
+
     # Ensure label is Normal at the end
     _write_label(label_path, "Normal")
 
-    # ── Phase 7: Summary ───────────────────────────────────────────────────
-    _print_banner("Phase 7", "Campaign Summary")
+    # ── Phase 12: Summary ──────────────────────────────────────────────────
+    _print_banner("Phase 12", "Campaign Summary")
     duration_min = (time.time() - campaign_start) / 60
 
     rows_final_phys  = _count_csv_rows(phys_csv)

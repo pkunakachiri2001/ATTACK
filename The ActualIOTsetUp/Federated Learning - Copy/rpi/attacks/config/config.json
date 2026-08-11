@@ -45,5 +45,32 @@
     "slowdrain": {
         "duration_sec": 60,
         "interval_sec": 20.0
+    },
+
+    "connectionreset": {
+        "duration_sec": 30,
+        "interval_ms": 100
+    },
+
+    "packetloss": {
+        "duration_sec": 30,
+        "interval_ms": 200,
+        "drop_probability": 0.3
+    },
+
+    "delay": {
+        "duration_sec": 30,
+        "max_jitter_ms": 500
+    },
+
+    "devicespoof": {
+        "duration_sec": 30,
+        "interval_ms": 200,
+        "spoofed_node_id": 99
+    },
+
+    "duplicate": {
+        "duration_sec": 30,
+        "interval_ms": 100
     }
 }
